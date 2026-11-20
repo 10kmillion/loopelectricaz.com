@@ -1,0 +1,27 @@
+---
+/**
+ * "LOOP" wordmark — monoline, the two O's are one horizontal infinity.
+ * Inherits color via currentColor. Accessible name is "Loop Electric".
+ * Optional `accent` colors the infinity separately (CSS color value).
+ */
+interface Props { class?: string; title?: string; accent?: string }
+const { class: cls = '', title = 'Loop Electric', accent } = Astro.props;
+---
+<svg
+  class={cls}
+  viewBox="8 4 192 52"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role="img"
+  aria-label={title}
+>
+  <path d="M14 10V50H43" />
+  <path
+    stroke={accent}
+    d="M102 30C108 20 114 10 126 10C138 10 146 19 146 30C146 41 138 50 126 50C114 50 108 40 102 30C96 20 90 10 78 10C66 10 58 19 58 30C58 41 66 50 78 50C90 50 96 40 102 30Z"
+  />
+  <path d="M160 50V10H174C186 10 193 16.5 193 25S186 40 174 40H160" />
+</svg>

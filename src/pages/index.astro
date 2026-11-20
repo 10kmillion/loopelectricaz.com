@@ -1,0 +1,15 @@
+---
+// Temporary holding page. The full LICENSE_NUMBER gate (site-wide) is built in Phase 3.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Wordmark from '@/components/brand/Wordmark.astro';
+import { SITE } from '@/config/site';
+---
+<BaseLayout title={`${SITE.name} | Tucson, AZ — Coming soon`} description="Loop Electric — coming soon to Tucson, AZ.">
+  <main class="grid min-h-dvh place-items-center px-6 bg-dark text-on-dark">
+    <div class="text-center">
+      <Wordmark class="mx-auto h-14 w-auto sm:h-20" accent="var(--c-highlight)" />
+      <p class="eyebrow mt-8 !text-highlight">Electric · Tucson, AZ</p>
+      <h1 class="mt-3 text-h2">Coming soon.</h1>
+    </div>
+  </main>
+</BaseLayout>

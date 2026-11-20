@@ -1,0 +1,266 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Wordmark from '@/components/brand/Wordmark.astro';
+import InfinityMark from '@/components/brand/InfinityMark.astro';
+import Icon from '@/components/Icon.astro';
+import LicenseLine from '@/components/LicenseLine.astro';
+import { SITE } from '@/config/site';
+
+const swatches = [
+  ['ink', 'Ink — text, headings'],
+  ['ink-soft', 'Ink soft — secondary text'],
+  ['paper', 'Paper — page ground'],
+  ['surface', 'Surface — cards, inputs'],
+  ['sand', 'Sand — tinted sections'],
+  ['line', 'Line — borders'],
+  ['primary', 'Primary — buttons, links'],
+  ['primary-hover', 'Primary hover'],
+  ['dark', 'Dark — hero/footer ground'],
+  ['highlight', 'Highlight — accent on dark'],
+  ['tip', 'Tip'],
+  ['safety', 'Safety'],
+];
+
+const typeScale = [
+  ['Display', 'text-display', 'Power you can count on'],
+  ['H1', 'text-h1', 'Panel upgrades in Tucson'],
+  ['H2', 'text-h2', 'What a service upgrade involves'],
+  ['H3', 'text-h3', 'Sizing a panel for an EV charger'],
+  ['H4', 'text-h4', 'Before you call'],
+];
+---
+<BaseLayout title="Styleguide | Loop Electric" noindex>
+  <main class="mx-auto max-w-6xl space-y-24 px-4 py-16 sm:px-6">
+    <!-- BRAND -->
+    <section>
+      <p class="eyebrow">01 — Brand</p>
+      <h2 class="mt-2 text-h2">Wordmark &amp; mark</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="card grid place-items-center p-10 sm:p-14">
+          <Wordmark class="h-16 w-auto text-ink sm:h-20" />
+        </div>
+        <div class="card grid place-items-center !border-transparent bg-dark p-10 sm:p-14">
+          <Wordmark class="h-16 w-auto text-on-dark sm:h-20" accent="var(--c-highlight)" />
+        </div>
+        <div class="card flex flex-wrap items-center justify-center gap-8 p-10">
+          <InfinityMark class="h-12 w-auto text-ink" title="Loop Electric" />
+          <InfinityMark class="h-12 w-auto text-primary" />
+          <span class="grid h-20 w-20 place-items-center rounded-2xl bg-dark">
+            <InfinityMark class="h-8 w-auto text-highlight" strokeWidth={8} />
+          </span>
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark">
+            <InfinityMark class="h-5 w-auto text-highlight" strokeWidth={9} />
+          </span>
+        </div>
+        <div class="card flex flex-col items-start justify-center gap-5 p-10">
+          <div class="flex items-center gap-3">
+            <Wordmark class="h-7 w-auto" />
+            <span class="h-6 w-px bg-line"></span>
+            <span class="text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft">Electric</span>
+          </div>
+          <LicenseLine />
+          <p class="text-sm text-ink-soft">Header lockup + compliance line. The ROC number comes from <code>LICENSE_NUMBER</code> in <code>src/config/site.ts</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section>
+      <p class="eyebrow">02 — Color</p>
+      <h2 class="mt-2 text-h2">Palette</h2>
+      <p class="mt-3 max-w-[65ch] text-lead text-ink-soft"><strong class="text-ink">Saguaro &amp; Volt.</strong> Deep saguaro green with a "volt" chartreuse spark, used sparingly and only on dark grounds.</p>
+      <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {swatches.map(([token, label]) => (
+          <li class="card">
+            <div class="h-20 border-b border-line" style={`background: var(--c-${token})`}></div>
+            <div class="p-3 text-sm">
+              <div class="font-semibold">{label}</div>
+              <code class="text-ink-soft">--c-{token}</code>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-card bg-dark p-6 text-on-dark">
+          <p class="font-display text-h4">Dark ground</p>
+          <p class="mt-1 text-sm opacity-80">Hero, footer, CTA blocks.</p>
+          <a href="#" class="btn btn-sm btn-on-dark mt-4">Highlight button</a>
+        </div>
+        <div class="rounded-card bg-sand p-6">
+          <p class="font-display text-h4">Sand ground</p>
+          <p class="mt-1 text-sm text-ink-soft">Alternating sections.</p>
+          <a href="#" class="btn btn-sm btn-primary mt-4">Primary button</a>
+        </div>
+        <div class="rounded-card bg-primary p-6 text-on-primary">
+          <p class="font-display text-h4">Primary ground</p>
+          <p class="mt-1 text-sm opacity-85">Use rarely: one band per page at most.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPE -->
+    <section>
+      <p class="eyebrow">03 — Typography</p>
+      <h2 class="mt-2 text-h2">Type scale</h2>
+      <div class="mt-8 divide-y divide-line border-y border-line">
+        {typeScale.map(([name, cls, sample]) => (
+          <div class="grid gap-2 py-6 md:grid-cols-[8rem_1fr] md:items-baseline">
+            <div class="text-sm text-ink-soft"><span class="font-semibold text-ink">{name}</span> · <code>{cls}</code></div>
+            <p class:list={['font-display', cls]}>{sample}</p>
+          </div>
+        ))}
+        <div class="grid gap-2 py-6 md:grid-cols-[8rem_1fr]">
+          <div class="text-sm text-ink-soft"><span class="font-semibold text-ink">Lead</span> · <code>text-lead</code></div>
+          <p class="max-w-[65ch] text-lead text-ink-soft">An intro paragraph sits a step above body copy. It sets up the page in a sentence or two before the details.</p>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[8rem_1fr]">
+          <div class="text-sm text-ink-soft"><span class="font-semibold text-ink">Body</span> · 17px / 1.65</div>
+          <p class="max-w-[68ch]">Body copy is set for long reading on a phone: generous line height and a measure capped near 68 characters. <a href="#" class="font-semibold text-primary underline underline-offset-4">Inline links</a> use the primary color with an underline so they never rely on color alone. <strong>Bold</strong> and <em>italic</em> are available for emphasis.</p>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[8rem_1fr]">
+          <div class="text-sm text-ink-soft"><span class="font-semibold text-ink">Small / eyebrow</span></div>
+          <div class="space-y-2">
+            <p class="eyebrow">Eyebrow label</p>
+            <p class="text-sm text-ink-soft">Small text for captions, meta, and fine print.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section>
+      <p class="eyebrow">04 — Buttons</p>
+      <h2 class="mt-2 text-h2">Buttons</h2>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#" class="btn btn-primary">Request service <Icon name="arrow" /></a>
+        <a href={SITE.phoneHref} class="btn btn-secondary"><Icon name="phone" /> {SITE.phone}</a>
+        <a href="#" class="btn btn-ghost">Learn more <Icon name="arrow" /></a>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <a href="#" class="btn btn-primary btn-lg">Large</a>
+        <a href="#" class="btn btn-primary">Default</a>
+        <a href="#" class="btn btn-primary btn-sm">Small</a>
+      </div>
+      <div class="mt-6 max-w-sm">
+        <p class="mb-2 text-sm text-ink-soft">Sticky mobile call bar (preview):</p>
+        <div class="flex gap-2 rounded-2xl bg-dark p-2">
+          <a href={SITE.phoneHref} class="btn btn-on-dark flex-1"><Icon name="phone" /> Call</a>
+          <a href="#" class="btn flex-1 border-on-dark/30 text-on-dark">Request service</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <p class="eyebrow">05 — Cards</p>
+      <h2 class="mt-2 text-h2">Cards</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <a href="#" class="card card-link block p-6">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-sand text-primary">
+            <InfinityMark class="h-4 w-auto" strokeWidth={9} />
+          </span>
+          <h3 class="mt-5 text-h4">Service card</h3>
+          <p class="mt-2 text-ink-soft">Short description of a service in one or two sentences.</p>
+          <span class="mt-4 inline-flex items-center gap-1 font-semibold text-primary">Details <Icon name="arrow" class="h-4 w-4" /></span>
+        </a>
+        <a href="#" class="card card-link block">
+          <div class="flex aspect-[16/10] items-center justify-center bg-sand text-sm text-ink-soft">Photo placeholder</div>
+          <div class="p-6">
+            <p class="eyebrow">Panels</p>
+            <h3 class="mt-2 text-h4">Blog card: sample post title goes here</h3>
+            <p class="mt-2 text-sm text-ink-soft">Mon DD, YYYY · N min read</p>
+          </div>
+        </a>
+        <div class="card bg-dark p-6 text-on-dark !border-transparent">
+          <h3 class="text-h3">CTA card</h3>
+          <p class="mt-2 opacity-80">Used at the end of posts and pages.</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href={SITE.phoneHref} class="btn btn-on-dark"><Icon name="phone" /> Call</a>
+            <a href="#" class="btn border-on-dark/40 text-on-dark">Request service</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALLOUTS -->
+    <section>
+      <p class="eyebrow">06 — Editorial</p>
+      <h2 class="mt-2 text-h2">Callouts &amp; pull quote</h2>
+      <div class="mt-8 grid max-w-[70ch] gap-5">
+        <aside class="callout callout-tip">
+          <Icon name="tip" />
+          <p class="callout-title">Tip</p>
+          <p class="callout-body">Practical advice the reader can act on themselves.</p>
+        </aside>
+        <aside class="callout callout-safety" role="note">
+          <Icon name="safety" />
+          <p class="callout-title">Safety</p>
+          <p class="callout-body">Warnings about work that should be left to a licensed electrician.</p>
+        </aside>
+        <aside class="callout callout-note">
+          <Icon name="info" />
+          <p class="callout-title">Note</p>
+          <p class="callout-body">Neutral side information.</p>
+        </aside>
+        <blockquote class="pullquote mt-4">
+          “A pull quote lifts one line from the article to break up long reading.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FORMS -->
+    <section>
+      <p class="eyebrow">07 — Forms</p>
+      <h2 class="mt-2 text-h2">Form fields</h2>
+      <form class="card mt-8 grid max-w-2xl gap-5 p-6 sm:grid-cols-2 sm:p-8" onsubmit="return false">
+        <div class="field">
+          <label class="field-label" for="sg-name">Name</label>
+          <input class="input" id="sg-name" type="text" autocomplete="name" placeholder="Jane Smith" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="sg-phone">Phone</label>
+          <input class="input" id="sg-phone" type="tel" autocomplete="tel" placeholder="(520) 555-0100" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="sg-email">Email</label>
+          <input class="input" id="sg-email" type="email" autocomplete="email" aria-invalid="true" aria-describedby="sg-email-err" value="jane@" />
+          <p class="field-error" id="sg-email-err">Enter a valid email address.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="sg-service">Service</label>
+          <select class="input" id="sg-service">
+            <option>Panel upgrade</option>
+            <option>EV charger</option>
+            <option>Lighting</option>
+            <option>Troubleshooting</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field sm:col-span-2">
+          <label class="field-label" for="sg-msg">What do you need done?</label>
+          <textarea class="input" id="sg-msg" aria-describedby="sg-msg-help"></textarea>
+          <p class="field-help" id="sg-msg-help">A sentence or two is plenty. Photos can come later.</p>
+        </div>
+        <fieldset class="grid gap-2 sm:col-span-2">
+          <legend class="field-label mb-1">Best way to reach you</legend>
+          <label class="check"><input type="radio" name="sg-contact" checked /> Phone call</label>
+          <label class="check"><input type="radio" name="sg-contact" /> Text</label>
+          <label class="check"><input type="radio" name="sg-contact" /> Email</label>
+        </fieldset>
+        <label class="check sm:col-span-2"><input type="checkbox" /> I'm the property owner</label>
+        <div class="sm:col-span-2">
+          <button class="btn btn-primary" type="submit">Send request</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-on-dark">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10 sm:px-6">
+      <Wordmark class="h-8 w-auto" accent="var(--c-highlight)" />
+      <LicenseLine class="[&_a]:text-highlight" />
+    </div>
+  </footer>
+
+</BaseLayout>

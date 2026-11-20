@@ -1,0 +1,10 @@
+---
+/** Compliance line: "Loop Electric — ROC #XXXXXX", linked to the AZ ROC. */
+import { licenseLabel, ROC_URL } from '@/config/site';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<p class:list={['license', cls]}>
+  <span>{licenseLabel}</span>
+  <a href={ROC_URL} target="_blank" rel="noopener">Verify at roc.az.gov</a>
+</p>

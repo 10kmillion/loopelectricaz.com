@@ -1,0 +1,22 @@
+---
+/**
+ * Standalone infinity mark. Monoline, inherits color via currentColor.
+ * Same geometry as the ∞ in the wordmark.
+ */
+interface Props { class?: string; title?: string; strokeWidth?: number }
+const { class: cls = '', title, strokeWidth = 6 } = Astro.props;
+---
+<svg
+  class={cls}
+  viewBox="52 4 100 52"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+>
+  <path d="M102 30C108 20 114 10 126 10C138 10 146 19 146 30C146 41 138 50 126 50C114 50 108 40 102 30C96 20 90 10 78 10C66 10 58 19 58 30C58 41 66 50 78 50C90 50 96 40 102 30Z" />
+</svg>
