@@ -1,0 +1,19 @@
+---
+import BlogIndex from '@/components/blog/BlogIndex.astro';
+import { BLOG_CATEGORIES } from '@/config/site';
+import { getPosts } from '@/lib/posts';
+
+export function getStaticPaths() {
+  return BLOG_CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { label: c.label } }));
+}
+const { category } = Astro.params;
+const { label } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.category === category);
+---
+<BlogIndex
+  posts={posts}
+  active={category}
+  title={`${label} Articles for Tucson Homeowners | Loop Electric Blog`}
+  description={`${label} guides and tips from Loop Electric, an electrician serving northwest Tucson.`}
+  heading={label}
+/>

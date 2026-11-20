@@ -1,0 +1,20 @@
+---
+import Icon from '@/components/Icon.astro';
+import InfinityMark from '@/components/brand/InfinityMark.astro';
+import { SITE, licenseLabel, ROC_URL } from '@/config/site';
+---
+<section class="not-prose relative overflow-hidden rounded-card bg-dark p-8 text-on-dark sm:p-12" aria-labelledby="post-cta-title">
+  <InfinityMark class="pointer-events-none absolute -right-10 -bottom-12 h-48 w-auto text-highlight opacity-15 sm:h-64" strokeWidth={4} />
+  <div class="relative">
+    <h2 id="post-cta-title" class="text-h2">Need this done? Call Loop Electric.</h2>
+    <p class="mt-3 max-w-[50ch] text-lead opacity-85">Owner-operated electrical service for homes in northwest Tucson and nearby communities.</p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href={SITE.phoneHref} class="btn btn-lg btn-on-dark"><Icon name="phone" /> {SITE.phone}</a>
+      <a href="/contact/" class="btn btn-lg border-on-dark/40 text-on-dark hover:bg-on-dark hover:text-dark">Request service <Icon name="arrow" /></a>
+    </div>
+    <p class="license mt-7 opacity-90">
+      <span>{licenseLabel}</span>
+      <a href={ROC_URL} target="_blank" rel="noopener" class="text-highlight">Verify at roc.az.gov</a>
+    </p>
+  </div>
+</section>

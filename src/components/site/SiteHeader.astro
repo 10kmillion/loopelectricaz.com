@@ -1,0 +1,64 @@
+---
+import Wordmark from '@/components/brand/Wordmark.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE, licenseLabel, ROC_URL, showLicensedContent } from '@/config/site';
+import { NAV } from './nav';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="relative z-30">
+  {showLicensedContent && (
+    <div class="bg-dark text-on-dark">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 text-sm sm:px-6">
+        <p class="license !text-[0.8125rem]">
+          <span>{licenseLabel}</span>
+          <a href={ROC_URL} target="_blank" rel="noopener" class="text-highlight">Verify</a>
+        </p>
+        <a href={SITE.phoneHref} class="hidden font-semibold hover:text-highlight sm:inline">{SITE.phone}</a>
+      </div>
+    </div>
+  )}
+  <div class="border-b border-line bg-paper">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6">
+      <a href="/" class="flex items-center gap-3 text-ink" aria-label="Loop Electric — home">
+        <Wordmark class="h-7 w-auto sm:h-8" accent="var(--c-primary)" title="Loop Electric" />
+        <span class="hidden h-6 w-px bg-line sm:block" aria-hidden="true"></span>
+        <span class="hidden text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft sm:block" aria-hidden="true">Electric</span>
+      </a>
+
+      <nav class="hidden lg:block" aria-label="Main">
+        <ul class="flex items-center gap-1">
+          {NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="rounded-full px-3 py-2 font-medium hover:bg-sand aria-[current=page]:bg-sand">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        {showLicensedContent && (
+          <a href={SITE.phoneHref} class="btn btn-primary btn-sm hidden sm:inline-flex"><Icon name="phone" class="h-4 w-4" /> Call</a>
+        )}
+        <details class="nav-menu lg:hidden">
+          <summary class="btn btn-sm btn-secondary list-none" aria-label="Menu">Menu</summary>
+          <nav class="absolute inset-x-0 top-full border-b border-line bg-paper shadow-lg" aria-label="Main (mobile)">
+            <ul class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+              {NAV.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}
+                    class="block border-b border-line py-3.5 text-lg font-medium last:border-0 aria-[current=page]:text-primary">{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+  .nav-menu summary::-webkit-details-marker { display: none; }
+  .nav-menu[open] summary { background: var(--c-ink); color: var(--c-paper); }
+</style>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import { BLOG_CATEGORIES, isLicensed } from '@/config/site';
+import type { Post } from '@/lib/posts';
+
+interface Props { posts: Post[]; active?: string; title: string; description: string; heading: string }
+const { posts, active, title, description, heading } = Astro.props;
+const filters = [{ slug: '', label: 'All' }, ...BLOG_CATEGORIES];
+---
+<BaseLayout title={title} description={description} noindex={!isLicensed} chrome>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pt-20">
+      <p class="eyebrow">Loop Electric Blog</p>
+      <h1 class="mt-3 max-w-[20ch] text-h1">{heading}</h1>
+      <p class="mt-4 max-w-[60ch] text-lead text-ink-soft">Practical guides on panels, EV chargers, lighting, and troubleshooting for Tucson-area homes.</p>
+      <nav class="mt-8 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" aria-label="Blog categories">
+        <ul class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+          {filters.map((f) => {
+            const href = f.slug ? `/blog/category/${f.slug}/` : '/blog/';
+            const current = (active ?? '') === f.slug;
+            return (
+              <li>
+                <a href={href} aria-current={current ? 'page' : undefined}
+                  class="btn btn-sm btn-secondary whitespace-nowrap aria-[current=page]:bg-ink aria-[current=page]:text-paper">{f.label}</a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    {posts.length ? (
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post, i) => <li class="grid"><PostCard post={post} eager={i < 2} /></li>)}
+      </ul>
+    ) : (
+      <p class="text-lead text-ink-soft">No posts in this category yet. <a href="/blog/" class="font-semibold text-primary underline underline-offset-4">See all posts</a>.</p>
+    )}
+  </section>
+</BaseLayout>

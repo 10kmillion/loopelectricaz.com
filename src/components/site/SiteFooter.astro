@@ -1,0 +1,38 @@
+---
+import Wordmark from '@/components/brand/Wordmark.astro';
+import { SITE, licenseLabel, ROC_URL, showLicensedContent } from '@/config/site';
+import { NAV } from './nav';
+const year = new Date().getFullYear();
+---
+<footer class="bg-dark text-on-dark">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <Wordmark class="h-9 w-auto" accent="var(--c-highlight)" />
+      {showLicensedContent && <p class="mt-4 max-w-[36ch] opacity-80">Owner-operated electrical contractor in {SITE.region}.</p>}
+      {showLicensedContent && (
+        <p class="license mt-5">
+          <span>{licenseLabel}</span>
+          <a href={ROC_URL} target="_blank" rel="noopener" class="text-highlight">Verify at roc.az.gov</a>
+        </p>
+      )}
+    </div>
+    <nav aria-label="Footer">
+      <p class="text-sm font-semibold uppercase tracking-[0.14em] opacity-60">Explore</p>
+      <ul class="mt-4 space-y-2">
+        {NAV.map((i) => <li><a href={i.href} class="hover:text-highlight">{i.label}</a></li>)}
+      </ul>
+    </nav>
+    {showLicensedContent && (
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.14em] opacity-60">Contact</p>
+        <ul class="mt-4 space-y-2">
+          <li><a href={SITE.phoneHref} class="text-lg font-semibold hover:text-highlight">{SITE.phone}</a></li>
+          <li><a href={`mailto:${SITE.email}`} class="hover:text-highlight">{SITE.email}</a></li>
+        </ul>
+      </div>
+    )}
+  </div>
+  <div class="border-t border-on-dark/15">
+    <p class="mx-auto max-w-6xl px-4 py-5 text-sm opacity-60 sm:px-6">© {year} {SITE.name}</p>
+  </div>
+</footer>

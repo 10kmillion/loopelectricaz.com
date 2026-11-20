@@ -27,3 +27,39 @@ export const isLicensed = LICENSE_NUMBER.trim().length > 0;
 
 /** Text for the compliance line. Shows XXXXXX when the number isn't set yet (styleguide only). */
 export const licenseLabel = `${SITE.name} — ROC #${LICENSE_NUMBER || 'XXXXXX'}`;
+
+/**
+ * In `npm run dev` the full (licensed) site is previewed with XXXXXX placeholders
+ * so the design can be reviewed. Production builds always enforce the gate.
+ */
+export const showLicensedContent = isLicensed || import.meta.env.DEV;
+
+/** Cities/communities served. Used by the post "location" field and the Service Area page. */
+export const SERVICE_AREAS = [
+  'Tucson',
+  'Oro Valley',
+  'Marana',
+  'Catalina Foothills',
+  'Casas Adobes',
+  'Tortolita',
+  'Picture Rocks',
+  'Catalina',
+] as const;
+
+export const BLOG_CATEGORIES = [
+  { slug: 'panels', label: 'Panels' },
+  { slug: 'ev-chargers', label: 'EV Chargers' },
+  { slug: 'lighting', label: 'Lighting' },
+  { slug: 'troubleshooting', label: 'Troubleshooting' },
+  { slug: 'commercial', label: 'Commercial' },
+] as const;
+export type CategorySlug = (typeof BLOG_CATEGORIES)[number]['slug'];
+export const categoryLabel = (slug: string) =>
+  BLOG_CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+
+/** Blog author. PLACEHOLDERS — replace name, role, bio, and photo. */
+export const AUTHOR = {
+  name: '[Owner Name]', // PLACEHOLDER
+  role: 'Owner & Electrician', // PLACEHOLDER — confirm title
+  bio: '[Short bio — 1–2 sentences about you and why you started Loop Electric. No claims we can’t back up.]', // PLACEHOLDER
+} as const;
