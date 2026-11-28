@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/site/PageHero.astro';
+import CallBand from '@/components/site/CallBand.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE, SERVICES, isLicensed } from '@/config/site';
+import { getPosts } from '@/lib/posts';
+
+// Link a service to its blog category only when that category has posts.
+const blogCats = new Set<string>((await getPosts()).map((p) => p.data.category));
+---
+<BaseLayout
+  title={`Electrical Services | ${SITE.name} — Tucson, AZ`}
+  description="Panel upgrades, EV charger installs, lighting, troubleshooting, new circuits and light commercial work in northwest Tucson, Oro Valley and Marana."
+  noindex={!isLicensed}
+  chrome
+>
+  <PageHero
+    eyebrow="Services"
+    title="Electrical work for homes and small businesses."
+    lead="From a single outlet to a full panel upgrade. Not sure what you need? Describe the problem and we’ll figure it out together."
+  >
+    <nav class="mt-8 flex flex-wrap gap-2" aria-label="Jump to a service">
+      {SERVICES.map((s) => (
+        <a href={`#${s.slug}`} class="rounded-full border border-on-dark/25 px-4 py-2 text-sm font-medium hover:border-highlight hover:text-highlight">{s.title}</a>
+      ))}
+    </nav>
+  </PageHero>
+
+  <div class="mx-auto max-w-6xl divide-y divide-line px-4 sm:px-6">
+    {SERVICES.map((s) => (
+      <section id={s.slug} class="grid scroll-mt-6 gap-8 py-14 sm:py-16 md:grid-cols-[1fr_1.1fr] md:gap-16" aria-labelledby={`${s.slug}-title`}>
+        <div>
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-sand text-accent-text">
+            <Icon name={s.icon} class="h-6 w-6" />
+          </span>
+          <h2 id={`${s.slug}-title`} class="mt-5 text-h2">{s.title}</h2>
+          <p class="mt-3 max-w-[46ch] text-lead text-ink-soft">{s.body}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a href="/contact/#form" class="btn btn-primary btn-sm">Request a quote</a>
+            {blogCats.has(s.slug) && (
+              <a href={`/blog/category/${s.slug}/`} class="btn btn-ghost btn-sm">Related articles <Icon name="arrow" class="h-4 w-4" /></a>
+            )}
+          </div>
+        </div>
+        <div class="rounded-card bg-surface p-6 ring-1 ring-line sm:p-8">
+          <p class="eyebrow">Common jobs</p>
+          <ul class="mt-4 space-y-3">
+            {s.examples.map((e) => (
+              <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-accent-text" /> <span>{e}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="bg-sand">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <h2 class="text-h3">Don’t see your job listed?</h2>
+      <p class="mt-2 max-w-[56ch] text-ink-soft">These are the most common requests, not the full list. Call or send a note describing what you need.</p>
+    </div>
+  </section>
+
+  <CallBand />
+</BaseLayout>

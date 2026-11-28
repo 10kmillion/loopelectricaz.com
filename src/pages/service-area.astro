@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/site/PageHero.astro';
+import CallBand from '@/components/site/CallBand.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE, SERVICE_AREAS, isLicensed } from '@/config/site';
+---
+<BaseLayout
+  title={`Service Area | ${SITE.name} — Northwest Tucson Electrician`}
+  description={`Loop Electric serves ${SERVICE_AREAS.join(', ')} and nearby communities in northwest Tucson.`}
+  noindex={!isLicensed}
+  chrome
+>
+  <PageHero
+    eyebrow="Service area"
+    title="Serving northwest Tucson and nearby."
+    lead={`Based in ${SITE.region}. Staying local means shorter drive times and quicker scheduling for you.`}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="areas-title">
+    <h2 id="areas-title" class="text-h2">Communities we serve</h2>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {SERVICE_AREAS.map((a) => (
+        <li class="card flex items-center gap-3 p-5">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-sand text-accent-text"><Icon name="pin" class="h-5 w-5" /></span>
+          <span class="font-display text-h4">{a}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <div class="rounded-card bg-sand p-6 sm:p-8">
+        <h3 class="text-h4">Just outside the list?</h3>
+        <p class="mt-2 text-ink-soft">Call or send a request with your address or cross streets. If we can’t take the job, we’ll tell you right away.</p>
+      </div>
+      <div class="rounded-card bg-sand p-6 sm:p-8">
+        <h3 class="text-h4">Homes and small businesses</h3>
+        <p class="mt-2 text-ink-soft">Most of our work is residential, plus light commercial work for small offices and shops in the same area.</p>
+        <a href="/services/" class="btn btn-ghost -ml-2 mt-3">See services <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CallBand title="In the area? Let’s talk." />
+</BaseLayout>
