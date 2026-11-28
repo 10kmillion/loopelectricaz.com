@@ -20,7 +20,7 @@ export default defineConfig({
     mdx(),
     react(),
     keystatic(),
-    sitemap({ filter: (page) => !page.includes('/styleguide') && !page.includes('/keystatic') }),
+    sitemap({ filter: (page) => !page.includes('/styleguide') && !page.includes('/keystatic') && !page.includes('/contact/thanks') }),
   ],
   vite: {
     plugins: [tailwindcss()],

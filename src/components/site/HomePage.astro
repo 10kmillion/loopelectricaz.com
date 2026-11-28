@@ -7,20 +7,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Wordmark from '@/components/brand/Wordmark.astro';
 import Icon from '@/components/Icon.astro';
 import PostCard from '@/components/blog/PostCard.astro';
-import { SITE, SERVICE_AREAS, licenseLabel, ROC_URL } from '@/config/site';
+import { SITE, SERVICE_AREAS, SERVICES, licenseLabel, ROC_URL } from '@/config/site';
 import { getPosts } from '@/lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
 
-// DRAFT — confirm the service list with the owner.
-const services = [
-  { icon: 'panel', title: 'Panel upgrades', body: 'Replace an aging or undersized panel so your home can handle A/C, EV charging and modern kitchens.' },
-  { icon: 'plug', title: 'EV chargers', body: 'Level 2 charger installs, including a load check to confirm your panel can support it.' },
-  { icon: 'bulb', title: 'Lighting', body: 'Recessed, under-cabinet, ceiling fans and outdoor lighting, inside and out.' },
-  { icon: 'wrench', title: 'Troubleshooting & repairs', body: 'Breakers that trip, outlets that quit, lights that flicker. We find the cause and fix it.' },
-  { icon: 'outlet', title: 'Outlets & circuits', body: 'New circuits, added outlets, GFCI protection and dedicated lines for appliances and shops.' },
-  { icon: 'building', title: 'Light commercial', body: 'Tenant improvements, lighting and repairs for small offices and shops.' },
-] as const;
+const services = SERVICES;
 
 const steps = [
   { title: 'Call or send a request', body: 'Tell us what’s going on. You’ll talk to the electrician who does the work.' },

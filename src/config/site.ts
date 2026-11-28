@@ -63,3 +63,13 @@ export const AUTHOR = {
   role: 'Owner & Electrician', // PLACEHOLDER — confirm title
   bio: '[Short bio — 1–2 sentences about you and why you started Loop Electric. No claims we can’t back up.]', // PLACEHOLDER
 } as const;
+
+/** Services offered. DRAFT — confirm with owner. Used by the home page and the contact form. */
+export const SERVICES = [
+  { slug: 'panels', icon: 'panel', title: 'Panel upgrades', body: 'Replace an aging or undersized panel so your home can handle A/C, EV charging and modern kitchens.' },
+  { slug: 'ev-chargers', icon: 'plug', title: 'EV chargers', body: 'Level 2 charger installs, including a load check to confirm your panel can support it.' },
+  { slug: 'lighting', icon: 'bulb', title: 'Lighting', body: 'Recessed, under-cabinet, ceiling fans and outdoor lighting, inside and out.' },
+  { slug: 'troubleshooting', icon: 'wrench', title: 'Troubleshooting & repairs', body: 'Breakers that trip, outlets that quit, lights that flicker. We find the cause and fix it.' },
+  { slug: 'outlets-circuits', icon: 'outlet', title: 'Outlets & circuits', body: 'New circuits, added outlets, GFCI protection and dedicated lines for appliances and shops.' },
+  { slug: 'commercial', icon: 'building', title: 'Light commercial', body: 'Tenant improvements, lighting and repairs for small offices and shops.' },
+] as const;
