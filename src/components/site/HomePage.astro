@@ -1,0 +1,144 @@
+---
+/**
+ * Home page (licensed site). Copy marked DRAFT should be confirmed by the owner.
+ * Avoid claims we can't back up (years in business, insured/bonded, 24/7, reviews).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Wordmark from '@/components/brand/Wordmark.astro';
+import Icon from '@/components/Icon.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import { SITE, SERVICE_AREAS, licenseLabel, ROC_URL } from '@/config/site';
+import { getPosts } from '@/lib/posts';
+
+const posts = (await getPosts()).slice(0, 3);
+
+// DRAFT — confirm the service list with the owner.
+const services = [
+  { icon: 'panel', title: 'Panel upgrades', body: 'Replace an aging or undersized panel so your home can handle A/C, EV charging and modern kitchens.' },
+  { icon: 'plug', title: 'EV chargers', body: 'Level 2 charger installs, including a load check to confirm your panel can support it.' },
+  { icon: 'bulb', title: 'Lighting', body: 'Recessed, under-cabinet, ceiling fans and outdoor lighting, inside and out.' },
+  { icon: 'wrench', title: 'Troubleshooting & repairs', body: 'Breakers that trip, outlets that quit, lights that flicker. We find the cause and fix it.' },
+  { icon: 'outlet', title: 'Outlets & circuits', body: 'New circuits, added outlets, GFCI protection and dedicated lines for appliances and shops.' },
+  { icon: 'building', title: 'Light commercial', body: 'Tenant improvements, lighting and repairs for small offices and shops.' },
+] as const;
+
+const steps = [
+  { title: 'Call or send a request', body: 'Tell us what’s going on. You’ll talk to the electrician who does the work.' },
+  { title: 'Get a clear quote', body: 'We look at the job, explain the options in plain language and give you a written price before work starts.' },
+  { title: 'Done right, to code', body: 'Clean work, permitted when required, and a walkthrough when we’re finished.' },
+];
+---
+<BaseLayout
+  title={`${SITE.name} | Electrician in Northwest Tucson, AZ`}
+  description={`Licensed, owner-operated electrician serving Tucson, Oro Valley, Marana and nearby. Panel upgrades, EV chargers, lighting and repairs. Call ${SITE.phone}.`}
+  chrome
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-dark text-on-dark">
+    <Wordmark variant="loop" class="pointer-events-none absolute -right-24 -bottom-16 hidden h-[30rem] w-auto text-highlight opacity-[0.06] md:block" decorative />
+    <div class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <p class="eyebrow !text-highlight">Electrician · {SITE.region}</p>
+      <h1 class="mt-4 max-w-[16ch] text-display">Power you can count on.</h1>
+      <p class="mt-6 max-w-[46ch] text-lead opacity-85">
+        Licensed, owner-operated electrical service for homes and small businesses in Tucson, Oro Valley, Marana and nearby.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={SITE.phoneHref} class="btn btn-lg btn-on-dark"><Icon name="phone" /> Call {SITE.phone}</a>
+        <a href="/contact/" class="btn btn-lg border-on-dark/40 text-on-dark hover:bg-on-dark hover:text-dark">Request a quote <Icon name="arrow" /></a>
+      </div>
+      <p class="license mt-10 opacity-90">
+        <Icon name="check" class="h-4 w-4 text-highlight" />
+        <span>{licenseLabel}</span>
+        <a href={ROC_URL} target="_blank" rel="noopener" class="text-highlight">Verify</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="services-title">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title" class="mt-2 text-h2">What we do</h2>
+      </div>
+      <a href="/services/" class="btn btn-ghost">All services <Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <li class="card p-6">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-sand text-accent-text">
+            <Icon name={s.icon} class="h-5 w-5" />
+          </span>
+          <h3 class="mt-5 text-h4">{s.title}</h3>
+          <p class="mt-2 text-ink-soft">{s.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="bg-sand" aria-labelledby="how-title">
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title" class="mt-2 max-w-[22ch] text-h2">Straightforward from the first call.</h2>
+      <ol class="mt-10 grid gap-8 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li>
+            <span class="font-display text-h1 text-copper" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-2 text-h4">{s.title}</h3>
+            <p class="mt-2 text-ink-soft">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 md:grid-cols-[1fr_1.2fr] md:items-center" aria-labelledby="area-title">
+    <div>
+      <p class="eyebrow">Service area</p>
+      <h2 id="area-title" class="mt-2 text-h2">Based in northwest Tucson.</h2>
+      <p class="mt-4 max-w-[44ch] text-lead text-ink-soft">Local means shorter waits and someone who knows the homes in your neighborhood. Not sure if you’re in range? Just call.</p>
+      <a href="/service-area/" class="btn btn-secondary mt-7">See the service area <Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
+    <ul class="flex flex-wrap gap-2.5">
+      {SERVICE_AREAS.map((a) => (
+        <li class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 font-medium">
+          <Icon name="pin" class="h-4 w-4 text-accent-text" /> {a}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- BLOG -->
+  {posts.length > 0 && (
+    <section class="border-t border-line" aria-labelledby="blog-title">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">From the blog</p>
+            <h2 id="blog-title" class="mt-2 text-h2">Tips for Tucson homeowners</h2>
+          </div>
+          <a href="/blog/" class="btn btn-ghost">All posts <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p) => <PostCard post={p} headingLevel="h3" />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="bg-primary text-on-primary" aria-labelledby="cta-title">
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 id="cta-title" class="text-h2">Ready when you are.</h2>
+        <p class="mt-3 max-w-[44ch] text-lead">Call for a quote or to talk through what you need.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={SITE.phoneHref} class="btn btn-lg bg-ink text-paper hover:bg-ink/85"><Icon name="phone" /> {SITE.phone}</a>
+        <a href="/contact/" class="btn btn-lg btn-secondary">Request a quote</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
