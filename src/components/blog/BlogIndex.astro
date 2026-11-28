@@ -36,7 +36,7 @@ const filters = [{ slug: '', label: 'All' }, ...BLOG_CATEGORIES];
         {posts.map((post, i) => <li class="grid"><PostCard post={post} eager={i < 2} /></li>)}
       </ul>
     ) : (
-      <p class="text-lead text-ink-soft">No posts in this category yet. <a href="/blog/" class="font-semibold text-primary underline underline-offset-4">See all posts</a>.</p>
+      <p class="text-lead text-ink-soft">No posts in this category yet. <a href="/blog/" class="font-semibold text-accent-text underline underline-offset-4">See all posts</a>.</p>
     )}
   </section>
 </BaseLayout>

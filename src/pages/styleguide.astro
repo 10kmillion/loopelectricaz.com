@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Wordmark from '@/components/brand/Wordmark.astro';
-import InfinityMark from '@/components/brand/InfinityMark.astro';
 import Icon from '@/components/Icon.astro';
 import LicenseLine from '@/components/LicenseLine.astro';
 import { SITE } from '@/config/site';
@@ -13,10 +12,13 @@ const swatches = [
   ['surface', 'Surface — cards, inputs'],
   ['sand', 'Sand — tinted sections'],
   ['line', 'Line — borders'],
-  ['primary', 'Primary — buttons, links'],
+  ['primary', 'Brand orange — button fills, accents'],
   ['primary-hover', 'Primary hover'],
-  ['dark', 'Dark — hero/footer ground'],
-  ['highlight', 'Highlight — accent on dark'],
+  ['accent-text', 'Deep orange — links, eyebrows on light grounds'],
+  ['copper', 'Copper — decorative only'],
+  ['clay', 'Clay — decorative only'],
+  ['dark', 'Espresso — hero/footer ground'],
+  ['highlight', 'Highlight — orange on dark'],
   ['tip', 'Tip'],
   ['safety', 'Safety'],
 ];
@@ -40,26 +42,25 @@ const typeScale = [
           <Wordmark class="h-16 w-auto text-ink sm:h-20" />
         </div>
         <div class="card grid place-items-center !border-transparent bg-dark p-10 sm:p-14">
-          <Wordmark class="h-16 w-auto text-on-dark sm:h-20" accent="var(--c-highlight)" />
+          <Wordmark class="h-16 w-auto text-logo-light sm:h-20" accent="var(--c-highlight)" />
+        </div>
+        <div class="card grid place-items-center !border-transparent bg-primary p-10 sm:p-14 md:col-span-2">
+          <Wordmark class="h-16 w-auto text-logo-light sm:h-20" accent="var(--c-ink)" />
         </div>
         <div class="card flex flex-wrap items-center justify-center gap-8 p-10">
-          <InfinityMark class="h-12 w-auto text-ink" title="Loop Electric" />
-          <InfinityMark class="h-12 w-auto text-primary" />
+          <Wordmark class="h-12 w-auto text-ink" variant="loop" />
+          <Wordmark class="h-12 w-auto text-primary" variant="loop" />
           <span class="grid h-20 w-20 place-items-center rounded-2xl bg-dark">
-            <InfinityMark class="h-8 w-auto text-highlight" strokeWidth={8} />
+            <Wordmark class="h-10 w-auto text-highlight" variant="loop" />
           </span>
           <span class="grid h-12 w-12 place-items-center rounded-xl bg-dark">
-            <InfinityMark class="h-5 w-auto text-highlight" strokeWidth={9} />
+            <Wordmark class="h-5 w-auto text-highlight" variant="loop" />
           </span>
         </div>
         <div class="card flex flex-col items-start justify-center gap-5 p-10">
-          <div class="flex items-center gap-3">
-            <Wordmark class="h-7 w-auto" />
-            <span class="h-6 w-px bg-line"></span>
-            <span class="text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft">Electric</span>
-          </div>
+          <Wordmark class="h-12 w-auto text-ink" />
           <LicenseLine />
-          <p class="text-sm text-ink-soft">Header lockup + compliance line. The ROC number comes from <code>LICENSE_NUMBER</code> in <code>src/config/site.ts</code>.</p>
+          <p class="text-sm text-ink-soft">Header size + compliance line. Small "loop"-only versions (left) are for the favicon and tight spaces. The ROC number comes from <code>LICENSE_NUMBER</code> in <code>src/config/site.ts</code>.</p>
         </div>
       </div>
     </section>
@@ -68,7 +69,7 @@ const typeScale = [
     <section>
       <p class="eyebrow">02 — Color</p>
       <h2 class="mt-2 text-h2">Palette</h2>
-      <p class="mt-3 max-w-[65ch] text-lead text-ink-soft"><strong class="text-ink">Saguaro &amp; Volt.</strong> Deep saguaro green with a "volt" chartreuse spark, used sparingly and only on dark grounds.</p>
+      <p class="mt-3 max-w-[65ch] text-lead text-ink-soft"><strong class="text-ink">Loop Electric orange.</strong> Brand orange on warm espresso and off-white. Orange is a fill or an accent, never small text on a light background. For orange text on light grounds, use the deeper accent shade.</p>
       <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {swatches.map(([token, label]) => (
           <li class="card">
@@ -115,7 +116,7 @@ const typeScale = [
         </div>
         <div class="grid gap-2 py-6 md:grid-cols-[8rem_1fr]">
           <div class="text-sm text-ink-soft"><span class="font-semibold text-ink">Body</span> · 17px / 1.65</div>
-          <p class="max-w-[68ch]">Body copy is set for long reading on a phone: generous line height and a measure capped near 68 characters. <a href="#" class="font-semibold text-primary underline underline-offset-4">Inline links</a> use the primary color with an underline so they never rely on color alone. <strong>Bold</strong> and <em>italic</em> are available for emphasis.</p>
+          <p class="max-w-[68ch]">Body copy is set for long reading on a phone: generous line height and a measure capped near 68 characters. <a href="#" class="font-semibold text-accent-text underline underline-offset-4">Inline links</a> use the primary color with an underline so they never rely on color alone. <strong>Bold</strong> and <em>italic</em> are available for emphasis.</p>
         </div>
         <div class="grid gap-2 py-6 md:grid-cols-[8rem_1fr]">
           <div class="text-sm text-ink-soft"><span class="font-semibold text-ink">Small / eyebrow</span></div>
@@ -157,12 +158,12 @@ const typeScale = [
       <h2 class="mt-2 text-h2">Cards</h2>
       <div class="mt-8 grid gap-5 md:grid-cols-3">
         <a href="#" class="card card-link block p-6">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-sand text-primary">
-            <InfinityMark class="h-4 w-auto" strokeWidth={9} />
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-sand text-accent-text">
+            <Icon name="bolt" class="h-5 w-5" />
           </span>
           <h3 class="mt-5 text-h4">Service card</h3>
           <p class="mt-2 text-ink-soft">Short description of a service in one or two sentences.</p>
-          <span class="mt-4 inline-flex items-center gap-1 font-semibold text-primary">Details <Icon name="arrow" class="h-4 w-4" /></span>
+          <span class="mt-4 inline-flex items-center gap-1 font-semibold text-accent-text">Details <Icon name="arrow" class="h-4 w-4" /></span>
         </a>
         <a href="#" class="card card-link block">
           <div class="flex aspect-[16/10] items-center justify-center bg-sand text-sm text-ink-soft">Photo placeholder</div>
@@ -258,7 +259,7 @@ const typeScale = [
 
   <footer class="bg-dark text-on-dark">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10 sm:px-6">
-      <Wordmark class="h-8 w-auto" accent="var(--c-highlight)" />
+      <Wordmark class="h-12 w-auto text-logo-light" accent="var(--c-highlight)" />
       <LicenseLine class="[&_a]:text-highlight" />
     </div>
   </footer>

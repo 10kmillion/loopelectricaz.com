@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="bg-dark text-on-dark">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
-      <Wordmark class="h-9 w-auto" accent="var(--c-highlight)" />
+      <Wordmark class="h-14 w-auto text-logo-light" accent="var(--c-highlight)" />
       {showLicensedContent && <p class="mt-4 max-w-[36ch] opacity-80">Owner-operated electrical contractor in {SITE.region}.</p>}
       {showLicensedContent && (
         <p class="license mt-5">
@@ -27,7 +27,6 @@ const year = new Date().getFullYear();
         <p class="text-sm font-semibold uppercase tracking-[0.14em] opacity-60">Contact</p>
         <ul class="mt-4 space-y-2">
           <li><a href={SITE.phoneHref} class="text-lg font-semibold hover:text-highlight">{SITE.phone}</a></li>
-          <li><a href={`mailto:${SITE.email}`} class="hover:text-highlight">{SITE.email}</a></li>
         </ul>
       </div>
     )}

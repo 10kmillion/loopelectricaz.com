@@ -1,35 +1,45 @@
 @import "tailwindcss";
 
-/* Fonts — pairing 1: Space Grotesk (display) / Inter (body). Self-hosted via Fontsource. */
-@import "@fontsource-variable/space-grotesk";
+/* Fonts — Archivo (display, chosen 2026-11-28) / Inter (body). Self-hosted via Fontsource. */
+@import "@fontsource-variable/archivo";
 @import "@fontsource-variable/inter";
 
-/* Design tokens — palette "Saguaro & Volt" */
+/* Design tokens — Loop Electric brand palette (Adobe Color theme, 2026-11-28)
+ * Brand swatches: #FF6600 orange · #CC6A29 copper · #99623D clay · #664E3D umber · #332D29 espresso
+ * Contrast rules (WCAG AA):
+ *  - #FF6600 is too light for white text (2.9:1) or for text on light grounds.
+ *    Use it as a fill with espresso text (4.6:1), or as text/accents on espresso (4.6:1).
+ *  - Orange TEXT on light grounds uses --c-accent-text, a deeper shade of the brand orange (5.5:1).
+ */
 :root {
-  --c-ink: #11201d;
-  --c-ink-soft: #435350;
-  --c-paper: #f3f4ef;
+  --c-ink: #332d29; /* espresso — body text, dark sections */
+  --c-ink-soft: #664e3d; /* umber — secondary text (7.7:1 on white) */
+  --c-paper: #f7f3ee; /* warm off-white page background */
   --c-surface: #ffffff;
-  --c-sand: #e2e8de;
-  --c-line: #cfd8cc;
-  --c-primary: #17403a;
-  --c-primary-hover: #0e2c28;
-  --c-on-primary: #ffffff;
-  --c-dark: #17403a;
-  --c-on-dark: #f3f4ef;
-  --c-highlight: #c6ef4a; /* "volt" — on dark grounds only */
+  --c-sand: #ede6dd;
+  --c-line: #ddd2c6;
+  --c-primary: #ff6600; /* brand orange — button fills, accents */
+  --c-primary-hover: #ff7a1f;
+  --c-on-primary: #332d29; /* espresso text on orange */
+  --c-accent-text: #b34700; /* deep orange for links/eyebrows on light grounds */
+  --c-copper: #cc6a29; /* decorative only (rules, icons, illustrations) */
+  --c-clay: #99623d;
+  --c-dark: #332d29;
+  --c-on-dark: #f7f3ee;
+  --c-logo-light: #f8f7f7; /* "loop" on espresso or orange grounds (from logo files) */
+  --c-highlight: #ff6600; /* orange on dark grounds */
   --c-tip: #2f6b4f;
   --c-tip-bg: #e2efe6;
   --c-safety: #a3261b;
   --c-safety-bg: #f9e6e2;
-  --c-focus: #17403a;
+  --c-focus: #332d29;
 }
 
 :root {
-  /* Type — Space Grotesk / Inter */
-  --f-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Type — Archivo / Inter */
+  --f-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --f-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --f-display-weight: 600;
+  --f-display-weight: 800;
   --f-display-tracking: -0.02em;
 }
 
@@ -43,8 +53,12 @@
   --color-primary: var(--c-primary);
   --color-primary-hover: var(--c-primary-hover);
   --color-on-primary: var(--c-on-primary);
+  --color-accent-text: var(--c-accent-text);
+  --color-copper: var(--c-copper);
+  --color-clay: var(--c-clay);
   --color-dark: var(--c-dark);
   --color-on-dark: var(--c-on-dark);
+  --color-logo-light: var(--c-logo-light);
   --color-highlight: var(--c-highlight);
   --color-tip: var(--c-tip);
   --color-tip-bg: var(--c-tip-bg);
@@ -108,7 +122,7 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--c-primary);
+    color: var(--c-accent-text);
   }
 
   /* Buttons */
@@ -137,7 +151,7 @@
   .btn-secondary { border-color: var(--c-ink); color: var(--c-ink); background: transparent; }
   .btn-secondary:hover { background: var(--c-ink); color: var(--c-paper); }
   .btn-ghost { color: var(--c-ink); padding-inline: 0.5rem; }
-  .btn-ghost:hover { color: var(--c-primary); }
+  .btn-ghost:hover { color: var(--c-accent-text); }
   .btn-on-dark { background: var(--c-highlight); color: var(--c-dark); }
   .btn-on-dark:hover { background: var(--c-on-dark); }
 
@@ -206,7 +220,7 @@
   textarea.input { min-height: 8rem; resize: vertical; }
   select.input {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23435350' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23664E3D' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 1.25rem;
@@ -257,7 +271,7 @@
     scroll-margin-top: 2rem;
   }
   .prose h2 + *, .prose h3 + * { margin-top: 1em; }
-  .prose a { color: var(--c-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .prose a { color: var(--c-accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
   .prose a:hover { text-decoration-color: var(--c-highlight); text-decoration-thickness: 3px; }
   .prose strong { font-weight: 700; }
   .prose ul, .prose ol { padding-left: 1.4em; }
@@ -274,7 +288,7 @@
     border: 2px solid var(--c-primary);
   }
   .prose ol { list-style: decimal; }
-  .prose ol > li::marker { color: var(--c-primary); font-weight: 700; font-family: var(--f-display); }
+  .prose ol > li::marker { color: var(--c-accent-text); font-weight: 700; font-family: var(--f-display); }
   .prose li + li { margin-top: 0.5em; }
   .prose hr { border: 0; border-top: 1px solid var(--c-line); margin-block: 3rem; }
   .prose blockquote:not(.not-prose blockquote) { border-left: 3px solid var(--c-line); padding-left: 1.25rem; color: var(--c-ink-soft); }

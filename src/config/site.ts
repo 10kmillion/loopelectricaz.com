@@ -9,7 +9,7 @@
  * only the branded "Coming soon" page (no service CTAs, no licensed claims)
  * and the blog is noindex. (Gate is wired up in Phase 3.)
  */
-export const LICENSE_NUMBER = '';
+export const LICENSE_NUMBER = '369332';
 
 export const ROC_URL = 'https://roc.az.gov';
 
@@ -18,9 +18,9 @@ export const SITE = {
   domain: 'loopelectricaz.com',
   url: 'https://loopelectricaz.com',
   region: 'Northwest Tucson, AZ',
-  phone: '(520) 555-0100', // PLACEHOLDER
-  phoneHref: 'tel:+15205550100', // PLACEHOLDER
-  email: 'hello@loopelectricaz.com', // PLACEHOLDER
+  phone: '(520) 261-0770',
+  phoneHref: 'tel:+15202610770',
+  // No public email — visitors use phone or the contact form (decided 2026-11-28).
 } as const;
 
 export const isLicensed = LICENSE_NUMBER.trim().length > 0;

@@ -19,11 +19,9 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     </div>
   )}
   <div class="border-b border-line bg-paper">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
       <a href="/" class="flex items-center gap-3 text-ink" aria-label="Loop Electric — home">
-        <Wordmark class="h-7 w-auto sm:h-8" accent="var(--c-primary)" title="Loop Electric" />
-        <span class="hidden h-6 w-px bg-line sm:block" aria-hidden="true"></span>
-        <span class="hidden text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft sm:block" aria-hidden="true">Electric</span>
+        <Wordmark class="h-12 w-auto sm:h-14" title="Loop Electric" />
       </a>
 
       <nav class="hidden lg:block" aria-label="Main">
@@ -48,7 +46,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
               {NAV.map((item) => (
                 <li>
                   <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}
-                    class="block border-b border-line py-3.5 text-lg font-medium last:border-0 aria-[current=page]:text-primary">{item.label}</a>
+                    class="block border-b border-line py-3.5 text-lg font-medium last:border-0 aria-[current=page]:text-accent-text">{item.label}</a>
                 </li>
               ))}
             </ul>
