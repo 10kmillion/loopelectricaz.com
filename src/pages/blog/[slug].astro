@@ -10,7 +10,7 @@ import BeforeAfter from '@/components/blog/BeforeAfter.astro';
 import AuthorCard from '@/components/blog/AuthorCard.astro';
 import PostCTA from '@/components/blog/PostCTA.astro';
 import PostCard from '@/components/blog/PostCard.astro';
-import { categoryLabel, isLicensed, showLicensedContent, SITE, AUTHOR } from '@/config/site';
+import { categoryLabel, isLicensed, showLicensedContent, SITE, AUTHOR, hasOwnerInfo } from '@/config/site';
 import { getPosts, readingTime, formatDate, relatedPosts, type Post } from '@/lib/posts';
 
 export async function getStaticPaths() {
@@ -37,7 +37,7 @@ const jsonLd = {
   datePublished: date.toISOString(),
   image: new URL(og.src, SITE.url).href,
   mainEntityOfPage: url,
-  author: { '@type': 'Person', name: AUTHOR.name },
+  author: hasOwnerInfo ? { '@type': 'Person', name: AUTHOR.name } : { '@type': 'Organization', name: SITE.name },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   ...(location ? { contentLocation: { '@type': 'Place', name: `${location}, AZ` } } : {}),
 };
@@ -89,7 +89,7 @@ const jsonLd = {
     </div>
 
     <footer class="mx-auto max-w-[39rem] px-4 pb-16 sm:box-content sm:px-6">
-      <AuthorCard />
+      {hasOwnerInfo && <AuthorCard />}
     </footer>
   </article>
 

@@ -10,7 +10,7 @@ import PageHero from '@/components/site/PageHero.astro';
 import CallBand from '@/components/site/CallBand.astro';
 import Icon from '@/components/Icon.astro';
 import authorPhoto from '@/assets/images/site/author.jpg';
-import { SITE, AUTHOR, licenseLabel, ROC_URL, isLicensed } from '@/config/site';
+import { SITE, AUTHOR, licenseLabel, ROC_URL, isLicensed, hasOwnerInfo } from '@/config/site';
 
 const values = [
   { title: 'You talk to the electrician', body: 'The person who answers the phone is the person who shows up and does the work. No call centers, no handoffs.' },
@@ -22,7 +22,7 @@ const values = [
 <BaseLayout
   title={`About | ${SITE.name} — Owner-Operated Tucson Electrician`}
   description="Loop Electric is a licensed, owner-operated electrical contractor in northwest Tucson."
-  noindex={!isLicensed}
+  noindex={!isLicensed || !hasOwnerInfo}
   chrome
 >
   <PageHero

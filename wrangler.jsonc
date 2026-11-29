@@ -1,0 +1,18 @@
+// Cloudflare Worker config. The Astro Cloudflare adapter merges this into dist/server/wrangler.json.
+// Deploy: npm run deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "loopelectricaz-com",
+  "compatibility_date": "2026-11-17",
+  // Serve the site on the real domain (Cloudflare creates the DNS records).
+  "routes": [
+    { "pattern": "loopelectricaz.com", "custom_domain": true },
+    { "pattern": "www.loopelectricaz.com", "custom_domain": true }
+  ],
+  // Contact form sender/recipient. RESEND_API_KEY is a secret: `npx wrangler secret put RESEND_API_KEY`
+  "vars": {
+    "CONTACT_FROM": "",
+    "CONTACT_TO": ""
+  },
+  "observability": { "enabled": true }
+}

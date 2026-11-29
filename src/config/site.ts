@@ -64,6 +64,9 @@ export const AUTHOR = {
   bio: '[Short bio — 1–2 sentences about you and why you started Loop Electric. No claims we can’t back up.]', // PLACEHOLDER
 } as const;
 
+/** False while AUTHOR still has placeholders: hides the About page from nav and the blog author box. */
+export const hasOwnerInfo = !/\[/.test(AUTHOR.name + AUTHOR.bio);
+
 /** Services offered. DRAFT — confirm with owner. Used by the home page and the contact form. */
 export const SERVICES = [
   { slug: 'panels', icon: 'panel', title: 'Panel upgrades', body: 'Replace an aging or undersized panel so your home can handle A/C, EV charging and modern kitchens.',
