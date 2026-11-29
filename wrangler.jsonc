@@ -11,8 +11,8 @@
   ],
   // Contact form sender/recipient. RESEND_API_KEY is a secret: `npx wrangler secret put RESEND_API_KEY`
   "vars": {
-    "CONTACT_FROM": "",
-    "CONTACT_TO": ""
+    "CONTACT_FROM": "Loop Electric Website <website@loopelectricaz.com>",
+    "CONTACT_TO": "adam@loopelectricaz.com"
   },
   "observability": { "enabled": true }
 }
