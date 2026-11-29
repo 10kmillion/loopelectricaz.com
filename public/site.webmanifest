@@ -1,0 +1,12 @@
+{
+  "name": "Loop Electric",
+  "short_name": "Loop Electric",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#332d29",
+  "background_color": "#332d29",
+  "display": "browser",
+  "start_url": "/"
+}
