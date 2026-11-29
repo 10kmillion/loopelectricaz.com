@@ -4,11 +4,11 @@ import PostCard from '@/components/blog/PostCard.astro';
 import { BLOG_CATEGORIES, isLicensed } from '@/config/site';
 import type { Post } from '@/lib/posts';
 
-interface Props { posts: Post[]; active?: string; title: string; description: string; heading: string }
-const { posts, active, title, description, heading } = Astro.props;
+interface Props { posts: Post[]; active?: string; title: string; description: string; heading: string; noindex?: boolean }
+const { posts, active, title, description, heading, noindex = false } = Astro.props;
 const filters = [{ slug: '', label: 'All' }, ...BLOG_CATEGORIES];
 ---
-<BaseLayout title={title} description={description} noindex={!isLicensed} chrome>
+<BaseLayout title={title} description={description} noindex={!isLicensed || noindex} chrome>
   <section class="border-b border-line">
     <div class="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pt-20">
       <p class="eyebrow">Loop Electric Blog</p>

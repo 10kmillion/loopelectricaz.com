@@ -9,6 +9,7 @@ export function getStaticPaths() {
 const { category } = Astro.params;
 const { label } = Astro.props;
 const posts = (await getPosts()).filter((p) => p.data.category === category);
+// Empty categories are thin pages: keep them out of search (and the sitemap) until they have a post.
 ---
 <BlogIndex
   posts={posts}
@@ -16,4 +17,5 @@ const posts = (await getPosts()).filter((p) => p.data.category === category);
   title={`${label} Articles for Tucson Homeowners | Loop Electric Blog`}
   description={`${label} guides and tips from Loop Electric, an electrical contractor serving northwest Tucson.`}
   heading={label}
+  noindex={posts.length === 0}
 />

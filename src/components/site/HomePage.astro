@@ -8,7 +8,7 @@ import Wordmark from '@/components/brand/Wordmark.astro';
 import Icon from '@/components/Icon.astro';
 import PostCard from '@/components/blog/PostCard.astro';
 import CallBand from '@/components/site/CallBand.astro';
-import { SITE, SERVICE_AREAS, SERVICES, licenseLabel, ROC_URL } from '@/config/site';
+import { SITE, SERVICE_AREAS, SERVICES, LICENSE_NUMBER, licenseLabel, ROC_URL } from '@/config/site';
 import { getPosts } from '@/lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
@@ -20,12 +20,35 @@ const steps = [
   { title: 'Get a clear quote', body: 'We look at the job, explain the options in plain language and give you a written price before work starts.' },
   { title: 'Done right, to code', body: 'Clean work, permitted when required, and a walkthrough when we’re finished.' },
 ];
+
+// Local business schema. No street address: this is a service-area business.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Electrician',
+  '@id': `${SITE.url}/#business`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  telephone: '+1-520-261-0770',
+  image: `${SITE.url}/og-image.png`,
+  logo: `${SITE.url}/icon-512.png`,
+  description: 'Licensed, owner-operated electrical contractor serving northwest Tucson, Oro Valley, Marana and nearby communities.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Tucson', addressRegion: 'AZ', addressCountry: 'US' },
+  areaServed: SERVICE_AREAS.map((name) => ({ '@type': 'City', name: `${name}, AZ` })),
+  knowsAbout: SERVICES.map((s) => s.title),
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: `Arizona ROC License #${LICENSE_NUMBER}`,
+    recognizedBy: { '@type': 'GovernmentOrganization', name: 'Arizona Registrar of Contractors', url: ROC_URL },
+  },
+};
 ---
 <BaseLayout
   title={`${SITE.name} | Electrical Contractor in Northwest Tucson, AZ`}
   description={`Licensed, owner-operated electrical contractor serving Tucson, Oro Valley, Marana and nearby. Panel upgrades, EV chargers, lighting and repairs. Call ${SITE.phone}.`}
   chrome
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- HERO -->
   <section class="relative overflow-hidden bg-dark text-on-dark">
     <Wordmark variant="loop" class="pointer-events-none absolute -right-24 -bottom-16 hidden h-[30rem] w-auto text-highlight opacity-[0.06] md:block" decorative />

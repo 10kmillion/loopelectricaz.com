@@ -14,5 +14,8 @@
     "CONTACT_FROM": "Loop Electric Website <website@loopelectricaz.com>",
     "CONTACT_TO": "adam@loopelectricaz.com"
   },
+  // Only serve on the real domain: no *.workers.dev copy and no per-version preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": true }
 }
