@@ -15,8 +15,10 @@ const posts = (await getPosts()).slice(0, 3);
 
 const services = SERVICES;
 
+// Step text may contain links (built only from trusted site constants).
+const link = 'font-medium text-accent-text underline underline-offset-4 hover:text-ink';
 const steps = [
-  { title: 'Call or send a request', body: 'Provide a brief description. Call the number provided here or use our contact form.' },
+  { title: 'Call or send a request', body: `Provide a brief description. Call <a href="${SITE.phoneHref}" class="${link}" aria-label="the number provided here: ${SITE.phone}">the number provided here</a> or use our <a href="/contact/#form" class="${link}">contact form</a>.` },
   { title: 'Get a clear quote', body: 'We look at the job, explain the options in plain language and give you a written price before work starts.' },
   { title: 'Done right, to code', body: 'Clean work, permitted when required, and a walkthrough when we’re finished.' },
 ];
@@ -102,7 +104,7 @@ const jsonLd = {
           <li>
             <span class="font-display text-h1 text-copper" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="mt-2 text-h4">{s.title}</h3>
-            <p class="mt-2 text-ink-soft">{s.body}</p>
+            <p class="mt-2 text-ink-soft" set:html={s.body} />
           </li>
         ))}
       </ol>
