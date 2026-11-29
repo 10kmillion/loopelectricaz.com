@@ -17,7 +17,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 FONT = (ROOT / 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2').as_uri()
 
 ESPRESSO, ORANGE, LIGHT = '#332d29', '#ff6600', '#f8f7f7'
-TAGLINE = 'Licensed electrician · Northwest Tucson, AZ'
+TAGLINE = 'Licensed electrical contractor · Northwest Tucson, AZ'
 DETAILS = '(520) 261-0770 &nbsp;·&nbsp; ROC #369332'
 
 svg = (ROOT / 'src/assets/brand/loop_logo_horizontal.svg').read_text()
@@ -38,7 +38,7 @@ OG = page(1200, 630, f'''
     <g fill="{LIGHT}">{LOOP}</g><g fill="{ORANGE}">{ELECTRIC}</g>
   </svg>
   <div style="text-align:center">
-    <div style="font-size:46px;font-weight:800;letter-spacing:-0.01em">{TAGLINE}</div>
+    <div style="font-size:42px;font-weight:800;letter-spacing:-0.01em">{TAGLINE}</div>
     <div style="margin-top:18px;font-size:34px;font-weight:600;color:{ORANGE}">{DETAILS}</div>
   </div>
 </div>
