@@ -69,16 +69,16 @@ export const hasOwnerInfo = !/\[/.test(AUTHOR.name + AUTHOR.bio);
 
 /** Services offered. DRAFT — confirm with owner. Used by the home page and the contact form. */
 export const SERVICES = [
-  { slug: 'panels', icon: 'panel', title: 'Panel upgrades', body: 'Replace an aging or undersized panel so your home can handle A/C, EV charging and modern kitchens.',
-    examples: ['Main panel replacement or upgrade (e.g. 100A to 200A)', 'Replacing panels with known problem breakers', 'Subpanels for garages, casitas and additions', 'Load calculations before adding big appliances'] },
-  { slug: 'ev-chargers', icon: 'plug', title: 'EV chargers', body: 'Level 2 charger installs, including a load check to confirm your panel can support it.',
-    examples: ['Level 2 (240V) charger installation', 'Panel capacity check before install', 'Garage and driveway placement', 'Permitting where required'] },
-  { slug: 'lighting', icon: 'bulb', title: 'Lighting', body: 'Recessed, under-cabinet, ceiling fans and outdoor lighting, inside and out.',
+  { slug: 'lighting', icon: 'bulb', title: 'Lighting & Fans', body: 'Recessed, under-cabinet, ceiling fans and outdoor lighting, inside and out.',
     examples: ['Recessed and under-cabinet lighting', 'Ceiling fans and fixture swaps', 'Outdoor, security and landscape lighting', 'Dimmers, switches and smart controls'] },
-  { slug: 'troubleshooting', icon: 'wrench', title: 'Troubleshooting & repairs', body: 'Breakers that trip, outlets that quit, lights that flicker. We find the cause and fix it.',
+  { slug: 'troubleshooting', icon: 'wrench', title: 'Troubleshooting & Repairs', body: 'Breakers that trip, outlets that quit, lights that flicker. We find the cause and fix it.',
     examples: ['Breakers that keep tripping', 'Dead outlets or partial power loss', 'Flickering or dimming lights', 'Warm outlets, buzzing or burning smells'] },
-  { slug: 'outlets-circuits', icon: 'outlet', title: 'Outlets & circuits', body: 'New circuits, added outlets, GFCI protection and dedicated lines for appliances and shops.',
+  { slug: 'ev-chargers', icon: 'plug', title: 'EV Chargers', body: 'Level 2 charger installs, including a load check to confirm your panel can support it.',
+    examples: ['Level 2 (240V) charger installation', 'Panel capacity check before install', 'Garage and driveway placement', 'Permitting where required'] },
+  { slug: 'outlets-circuits', icon: 'outlet', title: 'Outlets & Circuits', body: 'New circuits, added outlets, GFCI protection and dedicated lines for appliances and shops.',
     examples: ['New outlets and dedicated circuits', 'GFCI and AFCI protection', '240V circuits for appliances, shops and spas', 'Outdoor and weatherproof outlets'] },
-  { slug: 'commercial', icon: 'building', title: 'Light commercial', body: 'Tenant improvements, lighting and repairs for small offices and shops.',
+  { slug: 'panels', icon: 'panel', title: 'Panel Upgrades', body: 'Replace an aging or undersized panel so your home can handle A/C, EV charging and modern kitchens.',
+    examples: ['Main panel replacement or upgrade (e.g. 100A to 200A)', 'Replacing panels with known problem breakers', 'Subpanels for garages, casitas and additions', 'Load calculations before adding big appliances'] },
+  { slug: 'commercial', icon: 'building', title: 'Light Commercial', body: 'Tenant improvements, lighting and repairs for small offices and shops.',
     examples: ['Tenant improvements for small spaces', 'Lighting upgrades and repairs', 'Added circuits and outlets', 'Troubleshooting and service calls'] },
 ] as const;
