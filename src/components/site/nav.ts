@@ -1,4 +1,4 @@
-import { hasOwnerInfo } from '@/config/site';
+import { aboutReady } from '@/config/site';
 
 const ALL = [
   { href: '/services/', label: 'Services' },
@@ -9,4 +9,4 @@ const ALL = [
 ] as const;
 
 /** About is hidden until the owner's name/bio replace the placeholders. */
-export const NAV = ALL.filter((i) => hasOwnerInfo || i.href !== '/about/');
+export const NAV = ALL.filter((i) => aboutReady || i.href !== '/about/');

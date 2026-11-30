@@ -1,8 +1,8 @@
 ---
 /**
- * About page. PLACEHOLDERS: owner name, bio and photo come from AUTHOR in src/config/site.ts
- * and src/assets/images/site/author.jpg. The "story" paragraph below is DRAFT — replace with
- * the owner's own words. No claims we can't back up.
+ * About page. Owner name, bio, story and "Why Loop?" text live in src/config/site.ts
+ * (AUTHOR, ABOUT_STORY, ABOUT_NAME_STORY); the photo is src/assets/images/site/author.jpg,
+ * shown only when hasOwnerPhoto is true. No claims we can't back up.
  */
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -10,7 +10,7 @@ import PageHero from '@/components/site/PageHero.astro';
 import CallBand from '@/components/site/CallBand.astro';
 import Icon from '@/components/Icon.astro';
 import authorPhoto from '@/assets/images/site/author.jpg';
-import { SITE, AUTHOR, licenseLabel, ROC_URL, isLicensed, hasOwnerInfo } from '@/config/site';
+import { SITE, AUTHOR, licenseLabel, ROC_URL, isLicensed, aboutReady, hasOwnerPhoto, ABOUT_STORY, ABOUT_NAME_STORY } from '@/config/site';
 
 const values = [
   { title: 'You talk to the electrician', body: 'The person who answers the phone is the person who shows up and does the work. No call centers, no handoffs.' },
@@ -22,7 +22,7 @@ const values = [
 <BaseLayout
   title={`About | ${SITE.name} — Owner-Operated Tucson Electrical Contractor`}
   description="Loop Electric is a licensed, owner-operated electrical contractor in northwest Tucson."
-  noindex={!isLicensed || !hasOwnerInfo}
+  noindex={!isLicensed || !aboutReady}
   chrome
 >
   <PageHero
@@ -31,15 +31,15 @@ const values = [
     lead="Loop Electric is a small electrical contractor based in northwest Tucson. When you call, you’re talking to the person who does the work."
   />
 
-  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-[auto_1fr] md:items-start md:gap-14" aria-labelledby="owner-title">
-    <Image src={authorPhoto} alt={`Photo of ${AUTHOR.name}`} width={320} height={320} widths={[320, 640]} sizes="320px" class="aspect-square w-56 rounded-card object-cover sm:w-72" />
+  <section class={`mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 md:items-start md:gap-14 ${hasOwnerPhoto ? 'md:grid-cols-[auto_1fr]' : ''}`} aria-labelledby="owner-title">
+    {hasOwnerPhoto && <Image src={authorPhoto} alt={`Photo of ${AUTHOR.name}`} width={320} height={320} widths={[320, 640]} sizes="320px" class="aspect-square w-56 rounded-card object-cover sm:w-72" />}
     <div>
       <p class="eyebrow">Meet the owner</p>
       <h2 id="owner-title" class="mt-2 text-h2">{AUTHOR.name}</h2>
       <p class="mt-1 text-ink-soft">{AUTHOR.role}</p>
       <div class="mt-5 max-w-[60ch] space-y-4 text-lead">
         <p>{AUTHOR.bio}</p>
-        <p class="text-ink-soft">[DRAFT — Why you started Loop Electric, your background in the trade, and what customers can expect working with you. Two or three short paragraphs in your own voice.]</p>
+        {ABOUT_STORY.map((para) => <p class="text-ink-soft">{para}</p>)}
       </div>
       <p class="license mt-6">
         <Icon name="check" class="h-4 w-4 text-accent-text" />
@@ -65,12 +65,14 @@ const values = [
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="name-title">
-    <div class="grid gap-8 md:grid-cols-[1fr_1.4fr] md:items-center">
-      <h2 id="name-title" class="text-h2">Why “Loop”?</h2>
-      <p class="text-lead text-ink-soft">[DRAFT — optional: the story behind the name. Delete this section if you’d rather not include it.]</p>
-    </div>
-  </section>
+  {ABOUT_NAME_STORY && (
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="name-title">
+      <div class="grid gap-8 md:grid-cols-[1fr_1.4fr] md:items-center">
+        <h2 id="name-title" class="text-h2">Why “Loop”?</h2>
+        <p class="text-lead text-ink-soft">{ABOUT_NAME_STORY}</p>
+      </div>
+    </section>
+  )}
 
   <CallBand />
 </BaseLayout>

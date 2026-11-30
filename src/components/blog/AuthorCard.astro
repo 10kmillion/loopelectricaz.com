@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import authorPhoto from '@/assets/images/site/author.jpg';
-import { AUTHOR, licenseLabel, ROC_URL, showLicensedContent } from '@/config/site';
+import { AUTHOR, licenseLabel, ROC_URL, showLicensedContent, hasOwnerPhoto } from '@/config/site';
 ---
 <section class="not-prose flex flex-col gap-5 rounded-card border border-line bg-surface p-6 sm:flex-row sm:items-center" aria-label="About the author">
-  <Image src={authorPhoto} alt={`Photo of ${AUTHOR.name}`} width={96} height={96} widths={[96, 192]} sizes="96px" class="h-24 w-24 shrink-0 rounded-full object-cover" />
+  {hasOwnerPhoto && <Image src={authorPhoto} alt={`Photo of ${AUTHOR.name}`} width={96} height={96} widths={[96, 192]} sizes="96px" class="h-24 w-24 shrink-0 rounded-full object-cover" />}
   <div>
     <p class="eyebrow">Written by</p>
     <p class="mt-1 font-display text-h4">{AUTHOR.name}</p>

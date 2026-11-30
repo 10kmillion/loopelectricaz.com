@@ -61,11 +61,23 @@ export const categoryLabel = (slug: string) =>
 export const AUTHOR = {
   name: 'Adam Lehrman',
   role: 'Owner & Electrician',
-  bio: '[Short bio — 1–2 sentences about you and why you started Loop Electric. No claims we can’t back up.]', // PLACEHOLDER
+  bio: 'Adam Lehrman is the owner and electrician behind Loop Electric.',
 } as const;
 
-/** False while AUTHOR still has placeholders: hides the About page from nav and the blog author box. */
+/** False while AUTHOR still has placeholders: hides the blog author box. */
 export const hasOwnerInfo = !/\[/.test(AUTHOR.name + AUTHOR.bio);
+
+/** Set to true once src/assets/images/site/author.jpg is replaced with the owner's real photo. */
+export const hasOwnerPhoto = false;
+
+/** About page "Meet the owner" story, one string per paragraph. PENDING from owner. */
+export const ABOUT_STORY: string[] = [];
+
+/** About page "Why Loop?" section. Empty = section hidden. PENDING from owner. */
+export const ABOUT_NAME_STORY = '';
+
+/** The About page is listed, linked and indexed only once the owner's story is in. */
+export const aboutReady = hasOwnerInfo && ABOUT_STORY.length > 0;
 
 /** Services offered. DRAFT — confirm with owner. Used by the home page and the contact form. */
 export const SERVICES = [
