@@ -70,8 +70,11 @@ export const hasOwnerInfo = !/\[/.test(AUTHOR.name + AUTHOR.bio);
 /** Set to true once src/assets/images/site/author.jpg is replaced with the owner's real photo. */
 export const hasOwnerPhoto = false;
 
-/** About page "Meet the owner" story, one string per paragraph. PENDING from owner. */
-export const ABOUT_STORY: string[] = [];
+/** About page "Meet the owner" story, one string per paragraph (owner-approved 2026-11-30). */
+export const ABOUT_STORY: string[] = [
+  'After years of working desk jobs, including founding and running Tucson Foodie for 10 years, I wanted a career that was more technical and hands-on, so I switched to electrical work.',
+  'I picked it up quickly. After just two years in the trade, I was running the electrical on a 50-home development: leading the crews in the field and working right alongside them. I moved into service work not long after.',
+];
 
 /** About page "Why Loop?" section. Empty = section hidden. PENDING from owner. */
 export const ABOUT_NAME_STORY = '';
