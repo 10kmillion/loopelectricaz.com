@@ -59,8 +59,8 @@ export const categoryLabel = (slug: string) =>
 
 /** Blog author. PLACEHOLDERS — replace name, role, bio, and photo. */
 export const AUTHOR = {
-  name: '[Owner Name]', // PLACEHOLDER
-  role: 'Owner & Electrician', // PLACEHOLDER — confirm title
+  name: 'Adam Lehrman',
+  role: 'Owner & Electrician',
   bio: '[Short bio — 1–2 sentences about you and why you started Loop Electric. No claims we can’t back up.]', // PLACEHOLDER
 } as const;
 
